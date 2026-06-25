@@ -1,0 +1,22 @@
+schema_version: "1.0"
+phase: "phase2"
+matrix_id: "locked_corruption_ablation_matrix_v1"
+matrix_kind: "corruption"
+mode: "locked"
+split_label: "locked"
+split: "locked_benchmark"
+source_prediction_index: "results/stress_runs/phase3_locked_full_v1_prediction_index.csv"
+source_trace_index: "results/stress_runs/phase3_locked_full_v1_trace_index.csv"
+source_run_manifest: "results/stress_runs/phase3_locked_full_v1_run_manifest.json"
+output_dir: "results/experiment_runs/locked_corruption"
+output_prefix: "locked_corruption"
+clean_only: false
+required_corruption_levels: [0.0, 0.05, 0.1, 0.2, 0.4, 0.6, 0.8, 1.0]
+required_specialist_failure_slice: true
+required_high_corruption_threshold: 0.6
+locked_registry_manifest: "results/ablation_registry/ablation_registry_manifest.json"
+chapter10b_import_manifest: "results/ch10b_import/ch10b_import_manifest.json"
+no_training_allowed: true
+no_tuning_allowed: true
+locked_audit_separation_required: true
+

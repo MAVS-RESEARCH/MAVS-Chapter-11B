@@ -1,0 +1,32 @@
+schema_version: "1.0"
+registry_policy:
+  registry_must_be_locked_before_execution: true
+  result_dependent_ablation_changes_allowed: false
+  exploratory_ablation_label_required: true
+  no_post_hoc_tuning: true
+immutable_fields:
+  - "input_features"
+  - "labels"
+  - "train_split"
+  - "test_split"
+  - "specialist_scores"
+  - "specialist_checkpoints"
+  - "corruption_definitions"
+  - "metric_definitions"
+  - "random_seeds"
+governance_fields:
+  - "z"
+  - "a"
+  - "w"
+  - "m"
+  - "theta"
+  - "hard_veto"
+  - "trace_persistence"
+  - "threshold_policy"
+  - "severity_lambda"
+  - "mitigation_delta"
+  - "veto_policy"
+  - "consensus_policy"
+  - "matched_random_severity"
+  - "shuffled_theta"
+

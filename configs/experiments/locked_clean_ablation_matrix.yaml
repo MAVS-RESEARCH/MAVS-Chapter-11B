@@ -1,0 +1,20 @@
+schema_version: "1.0"
+phase: "phase2"
+matrix_id: "locked_clean_ablation_matrix_v1"
+matrix_kind: "clean"
+mode: "locked"
+split_label: "locked"
+split: "locked_benchmark"
+source_prediction_index: "results/stress_runs/phase3_locked_full_v1_prediction_index.csv"
+source_trace_index: "results/stress_runs/phase3_locked_full_v1_trace_index.csv"
+source_run_manifest: "results/stress_runs/phase3_locked_full_v1_run_manifest.json"
+output_dir: "results/experiment_runs/locked_clean"
+output_prefix: "locked_clean"
+clean_only: true
+required_corruption_level: 0.0
+locked_registry_manifest: "results/ablation_registry/ablation_registry_manifest.json"
+chapter10b_import_manifest: "results/ch10b_import/ch10b_import_manifest.json"
+no_training_allowed: true
+no_tuning_allowed: true
+locked_audit_separation_required: true
+

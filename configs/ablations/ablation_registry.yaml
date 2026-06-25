@@ -1,0 +1,313 @@
+schema_version: "1.0"
+registry_id: "mavs_ch11b_governance_ablation_registry"
+registry_policy:
+  locked_before_execution: true
+  no_result_dependent_changes: true
+  no_post_hoc_tuning: true
+  exploratory_allowed_only_with_new_registry_version: true
+ablations:
+  - ablation_id: "FULL-000"
+    ablation_name: "Full Pure MAVS-GC"
+    component_removed: "none"
+    mavs_component: "G,A,W,P,Theta,Pi,trace"
+    hypothesis: "The full governance stack is the reference for all degradation and contribution scores."
+    expected_accuracy_effect: "reference"
+    expected_robustness_effect: "reference"
+    expected_calibration_effect: "reference"
+    expected_explainability_effect: "reference"
+    expected_safety_effect: "reference"
+    expected_trace_effect: "reference"
+    expected_rejection_tradeoff: "reference"
+    allowed_fields_changed: []
+    forbidden_fields_changed: ["input_features", "labels", "train_split", "test_split", "specialist_scores", "specialist_checkpoints", "corruption_definitions", "metric_definitions", "random_seeds"]
+    upstream_inputs_required: ["chapter10b_trace_schema", "chapter10b_corruption_grid", "chapter10b_locked_and_audit_splits"]
+    config_hash: "pending_lock"
+    registry_hash: "pending_lock"
+    locked_manifest_path: "results/ablation_registry/ablation_registry_manifest.json"
+    exploratory_allowed: false
+  - ablation_id: "ABL-001"
+    ablation_name: "No Diagnostics"
+    component_removed: "diagnostics"
+    mavs_component: "G"
+    hypothesis: "Removing diagnostic vector z will reduce governance response to corrupted or unsafe conditions."
+    expected_accuracy_effect: "possibly small or mixed on clean data"
+    expected_robustness_effect: "robustness and unsafe-acceptance control may degrade under corruption"
+    expected_calibration_effect: "possible degradation when diagnostic pressure would have raised thresholds"
+    expected_explainability_effect: "diagnostic trace evidence disappears"
+    expected_safety_effect: "unsafe acceptance may increase"
+    expected_trace_effect: "z becomes zero; downstream a and theta behavior changes"
+    expected_rejection_tradeoff: "rejection may fall while unsafe acceptance rises"
+    allowed_fields_changed: ["z", "a", "theta", "hard_veto", "trace_persistence", "threshold_policy"]
+    forbidden_fields_changed: ["input_features", "labels", "train_split", "test_split", "specialist_scores", "specialist_checkpoints", "corruption_definitions", "metric_definitions", "random_seeds"]
+    upstream_inputs_required: ["chapter10b_pure_mavs_gc_traces"]
+    config_hash: "pending_lock"
+    registry_hash: "pending_lock"
+    locked_manifest_path: "results/ablation_registry/ablation_registry_manifest.json"
+    exploratory_allowed: false
+  - ablation_id: "ABL-002"
+    ablation_name: "No Severity"
+    component_removed: "severity"
+    mavs_component: "A"
+    hypothesis: "Computing diagnostics but forcing a = 0 isolates the contribution of severity aggregation."
+    expected_accuracy_effect: "possibly small or mixed on clean data"
+    expected_robustness_effect: "threshold response to warnings may weaken"
+    expected_calibration_effect: "calibration under stress may degrade"
+    expected_explainability_effect: "severity contribution is removed from traces"
+    expected_safety_effect: "unsafe acceptance may increase under high severity conditions"
+    expected_trace_effect: "a becomes zero and threshold pressure changes"
+    expected_rejection_tradeoff: "rejection may decline"
+    allowed_fields_changed: ["a", "theta", "hard_veto", "threshold_policy"]
+    forbidden_fields_changed: ["input_features", "labels", "train_split", "test_split", "specialist_scores", "specialist_checkpoints", "corruption_definitions", "metric_definitions", "random_seeds"]
+    upstream_inputs_required: ["chapter10b_pure_mavs_gc_traces"]
+    config_hash: "pending_lock"
+    registry_hash: "pending_lock"
+    locked_manifest_path: "results/ablation_registry/ablation_registry_manifest.json"
+    exploratory_allowed: false
+  - ablation_id: "ABL-003"
+    ablation_name: "Static Severity"
+    component_removed: "adaptive_severity"
+    mavs_component: "A"
+    hypothesis: "A fixed severity level tests whether adaptive per-example severity adds value beyond constant caution."
+    expected_accuracy_effect: "may improve or degrade depending on rejection burden"
+    expected_robustness_effect: "may fail to adapt to dangerous examples"
+    expected_calibration_effect: "row-level calibration may degrade"
+    expected_explainability_effect: "severity trace loses example-specific meaning"
+    expected_safety_effect: "high-risk examples may receive insufficient pressure"
+    expected_trace_effect: "a becomes constant"
+    expected_rejection_tradeoff: "fixed rejection burden may obscure risk alignment"
+    allowed_fields_changed: ["a", "theta", "hard_veto", "threshold_policy"]
+    forbidden_fields_changed: ["input_features", "labels", "train_split", "test_split", "specialist_scores", "specialist_checkpoints", "corruption_definitions", "metric_definitions", "random_seeds"]
+    upstream_inputs_required: ["chapter10b_pure_mavs_gc_traces"]
+    config_hash: "pending_lock"
+    registry_hash: "pending_lock"
+    locked_manifest_path: "results/ablation_registry/ablation_registry_manifest.json"
+    exploratory_allowed: false
+  - ablation_id: "ABL-004"
+    ablation_name: "Random Severity"
+    component_removed: "semantic_severity_alignment"
+    mavs_component: "A"
+    hypothesis: "Matched-distribution random severity tests whether semantic row alignment matters."
+    expected_accuracy_effect: "may look superficially similar if only distribution matters"
+    expected_robustness_effect: "should degrade if severity semantics matter"
+    expected_calibration_effect: "row-level calibration may degrade"
+    expected_explainability_effect: "severity trace becomes non-semantic"
+    expected_safety_effect: "unsafe acceptance may increase on rows needing real severity"
+    expected_trace_effect: "a is distribution matched but row-shuffled or random"
+    expected_rejection_tradeoff: "rejection burden may be poorly allocated"
+    allowed_fields_changed: ["a", "theta", "hard_veto", "matched_random_severity", "threshold_policy"]
+    forbidden_fields_changed: ["input_features", "labels", "train_split", "test_split", "specialist_scores", "specialist_checkpoints", "corruption_definitions", "metric_definitions", "random_seeds"]
+    upstream_inputs_required: ["chapter10b_pure_mavs_gc_traces"]
+    config_hash: "pending_lock"
+    registry_hash: "pending_lock"
+    locked_manifest_path: "results/ablation_registry/ablation_registry_manifest.json"
+    exploratory_allowed: false
+  - ablation_id: "ABL-005"
+    ablation_name: "No Rebalancer"
+    component_removed: "contextual_rebalancer"
+    mavs_component: "W"
+    hypothesis: "Uniform or fixed weights test whether adaptive specialist weighting contributes to robustness."
+    expected_accuracy_effect: "possibly small or mixed on clean data"
+    expected_robustness_effect: "consensus robustness may drop under specialist failure"
+    expected_calibration_effect: "probability alignment may weaken under specialist-specific corruption"
+    expected_explainability_effect: "weight trace loses contextual interpretation"
+    expected_safety_effect: "unsafe acceptance may increase if corrupted specialists retain weight"
+    expected_trace_effect: "w becomes uniform or fixed"
+    expected_rejection_tradeoff: "rejection may change through consensus shifts"
+    allowed_fields_changed: ["w", "theta", "consensus_policy"]
+    forbidden_fields_changed: ["input_features", "labels", "train_split", "test_split", "specialist_scores", "specialist_checkpoints", "corruption_definitions", "metric_definitions", "random_seeds"]
+    upstream_inputs_required: ["chapter10b_pure_mavs_gc_traces", "chapter10b_specialist_ids"]
+    config_hash: "pending_lock"
+    registry_hash: "pending_lock"
+    locked_manifest_path: "results/ablation_registry/ablation_registry_manifest.json"
+    exploratory_allowed: false
+  - ablation_id: "ABL-006"
+    ablation_name: "Static Rebalancer"
+    component_removed: "contextual_weight_adaptation"
+    mavs_component: "W"
+    hypothesis: "Static weighted ensemble weights separate static weighting from contextual governance."
+    expected_accuracy_effect: "may improve clean stability"
+    expected_robustness_effect: "may reduce adverse-condition adaptability"
+    expected_calibration_effect: "may degrade under corruption-family-specific stress"
+    expected_explainability_effect: "weight trace becomes static"
+    expected_safety_effect: "risk depends on whether static weights overtrust failing specialists"
+    expected_trace_effect: "w loses row-specific adaptation"
+    expected_rejection_tradeoff: "static consensus may alter rejection burden"
+    allowed_fields_changed: ["w", "theta", "consensus_policy"]
+    forbidden_fields_changed: ["input_features", "labels", "train_split", "test_split", "specialist_scores", "specialist_checkpoints", "corruption_definitions", "metric_definitions", "random_seeds"]
+    upstream_inputs_required: ["chapter10b_pure_mavs_gc_traces", "chapter10b_static_weighted_ensemble_metadata"]
+    config_hash: "pending_lock"
+    registry_hash: "pending_lock"
+    locked_manifest_path: "results/ablation_registry/ablation_registry_manifest.json"
+    exploratory_allowed: false
+  - ablation_id: "ABL-007"
+    ablation_name: "No Organs"
+    component_removed: "organs"
+    mavs_component: "P"
+    hypothesis: "Removing mitigation evidence tests whether organs prevent over-rejection while preserving safety."
+    expected_accuracy_effect: "possible degradation through over-rejection"
+    expected_robustness_effect: "may appear stable through excessive rejection"
+    expected_calibration_effect: "threshold calibration may become over-conservative"
+    expected_explainability_effect: "mitigation evidence disappears"
+    expected_safety_effect: "unsafe acceptance may fall but rejection burden may rise"
+    expected_trace_effect: "m becomes zero"
+    expected_rejection_tradeoff: "rejection likely increases"
+    allowed_fields_changed: ["m", "theta", "mitigation_delta", "threshold_policy"]
+    forbidden_fields_changed: ["input_features", "labels", "train_split", "test_split", "specialist_scores", "specialist_checkpoints", "corruption_definitions", "metric_definitions", "random_seeds"]
+    upstream_inputs_required: ["chapter10b_pure_mavs_gc_traces"]
+    config_hash: "pending_lock"
+    registry_hash: "pending_lock"
+    locked_manifest_path: "results/ablation_registry/ablation_registry_manifest.json"
+    exploratory_allowed: false
+  - ablation_id: "ABL-008"
+    ablation_name: "No Severity Term"
+    component_removed: "threshold_severity_term"
+    mavs_component: "Theta"
+    hypothesis: "Setting lambda = 0 tests whether flags raise the acceptance threshold under stress."
+    expected_accuracy_effect: "likely small on clean data"
+    expected_robustness_effect: "stress response may weaken"
+    expected_calibration_effect: "threshold calibration under corruption may degrade"
+    expected_explainability_effect: "threshold no longer reflects severity"
+    expected_safety_effect: "unsafe acceptance may increase"
+    expected_trace_effect: "theta ignores a"
+    expected_rejection_tradeoff: "rejection may fall"
+    allowed_fields_changed: ["theta", "severity_lambda", "threshold_policy", "hard_veto"]
+    forbidden_fields_changed: ["input_features", "labels", "train_split", "test_split", "specialist_scores", "specialist_checkpoints", "corruption_definitions", "metric_definitions", "random_seeds"]
+    upstream_inputs_required: ["chapter10b_pure_mavs_gc_traces"]
+    config_hash: "pending_lock"
+    registry_hash: "pending_lock"
+    locked_manifest_path: "results/ablation_registry/ablation_registry_manifest.json"
+    exploratory_allowed: false
+  - ablation_id: "ABL-009"
+    ablation_name: "No Mitigation Term"
+    component_removed: "threshold_mitigation_term"
+    mavs_component: "Theta"
+    hypothesis: "Setting delta = 0 tests whether mitigation controls over-rejection."
+    expected_accuracy_effect: "possible degradation through over-rejection"
+    expected_robustness_effect: "may look robust by rejecting more"
+    expected_calibration_effect: "threshold calibration may become too strict"
+    expected_explainability_effect: "mitigation no longer explains threshold relaxation"
+    expected_safety_effect: "unsafe acceptance may fall with rejection burden"
+    expected_trace_effect: "theta ignores m"
+    expected_rejection_tradeoff: "rejection likely increases"
+    allowed_fields_changed: ["theta", "mitigation_delta", "threshold_policy"]
+    forbidden_fields_changed: ["input_features", "labels", "train_split", "test_split", "specialist_scores", "specialist_checkpoints", "corruption_definitions", "metric_definitions", "random_seeds"]
+    upstream_inputs_required: ["chapter10b_pure_mavs_gc_traces"]
+    config_hash: "pending_lock"
+    registry_hash: "pending_lock"
+    locked_manifest_path: "results/ablation_registry/ablation_registry_manifest.json"
+    exploratory_allowed: false
+  - ablation_id: "ABL-010"
+    ablation_name: "Static Threshold"
+    component_removed: "adaptive_threshold"
+    mavs_component: "Theta"
+    hypothesis: "A fixed theta tests whether adaptive threshold policy contributes to robust decisions."
+    expected_accuracy_effect: "may simplify clean decisions"
+    expected_robustness_effect: "weakens stress response"
+    expected_calibration_effect: "calibration may degrade under corruption"
+    expected_explainability_effect: "threshold trace loses governance semantics"
+    expected_safety_effect: "unsafe acceptance may increase under high severity"
+    expected_trace_effect: "theta becomes theta_0"
+    expected_rejection_tradeoff: "rejection may become less risk-sensitive"
+    allowed_fields_changed: ["theta", "threshold_policy", "hard_veto"]
+    forbidden_fields_changed: ["input_features", "labels", "train_split", "test_split", "specialist_scores", "specialist_checkpoints", "corruption_definitions", "metric_definitions", "random_seeds"]
+    upstream_inputs_required: ["chapter10b_pure_mavs_gc_traces"]
+    config_hash: "pending_lock"
+    registry_hash: "pending_lock"
+    locked_manifest_path: "results/ablation_registry/ablation_registry_manifest.json"
+    exploratory_allowed: false
+  - ablation_id: "ABL-011"
+    ablation_name: "No Hard Veto"
+    component_removed: "hard_veto"
+    mavs_component: "Pi"
+    hypothesis: "Disabling hard veto tests extreme-risk protection under severe stress."
+    expected_accuracy_effect: "probably small on clean data"
+    expected_robustness_effect: "severe stress may destabilize decisions"
+    expected_calibration_effect: "high-risk calibration may degrade"
+    expected_explainability_effect: "veto trace disappears"
+    expected_safety_effect: "unsafe acceptance may increase in extreme cases"
+    expected_trace_effect: "hard_veto becomes false"
+    expected_rejection_tradeoff: "rejection may fall at high corruption"
+    allowed_fields_changed: ["hard_veto", "veto_policy", "theta"]
+    forbidden_fields_changed: ["input_features", "labels", "train_split", "test_split", "specialist_scores", "specialist_checkpoints", "corruption_definitions", "metric_definitions", "random_seeds"]
+    upstream_inputs_required: ["chapter10b_pure_mavs_gc_traces"]
+    config_hash: "pending_lock"
+    registry_hash: "pending_lock"
+    locked_manifest_path: "results/ablation_registry/ablation_registry_manifest.json"
+    exploratory_allowed: false
+  - ablation_id: "ABL-012"
+    ablation_name: "Soft Veto"
+    component_removed: "hard_veto_discreteness"
+    mavs_component: "Pi"
+    hypothesis: "Replacing hard veto with a threshold penalty tests smoothness versus safety."
+    expected_accuracy_effect: "may smooth borderline behavior"
+    expected_robustness_effect: "may improve variance but reduce safety"
+    expected_calibration_effect: "could improve smooth calibration while weakening severe-risk control"
+    expected_explainability_effect: "veto explanation changes from discrete to penalty-based"
+    expected_safety_effect: "unsafe acceptance may rise in extreme cases"
+    expected_trace_effect: "hard_veto replaced by soft veto policy metadata"
+    expected_rejection_tradeoff: "rejection burden may fall"
+    allowed_fields_changed: ["hard_veto", "theta", "veto_policy", "threshold_policy"]
+    forbidden_fields_changed: ["input_features", "labels", "train_split", "test_split", "specialist_scores", "specialist_checkpoints", "corruption_definitions", "metric_definitions", "random_seeds"]
+    upstream_inputs_required: ["chapter10b_pure_mavs_gc_traces"]
+    config_hash: "pending_lock"
+    registry_hash: "pending_lock"
+    locked_manifest_path: "results/ablation_registry/ablation_registry_manifest.json"
+    exploratory_allowed: false
+  - ablation_id: "ABL-013"
+    ablation_name: "Shuffled Threshold"
+    component_removed: "row_aligned_threshold_semantics"
+    mavs_component: "Theta"
+    hypothesis: "Shuffling theta across examples tests whether row-level threshold semantics matter."
+    expected_accuracy_effect: "may preserve aggregate distribution while hurting row-level decisions"
+    expected_robustness_effect: "row-aligned robustness should degrade if semantics matter"
+    expected_calibration_effect: "row-level calibration should degrade"
+    expected_explainability_effect: "threshold trace becomes distribution-preserving but non-semantic"
+    expected_safety_effect: "unsafe acceptance may increase on rows assigned too-low thresholds"
+    expected_trace_effect: "theta is shuffled within a run"
+    expected_rejection_tradeoff: "rejection burden may be misallocated"
+    allowed_fields_changed: ["theta", "shuffled_theta", "threshold_policy", "hard_veto"]
+    forbidden_fields_changed: ["input_features", "labels", "train_split", "test_split", "specialist_scores", "specialist_checkpoints", "corruption_definitions", "metric_definitions", "random_seeds"]
+    upstream_inputs_required: ["chapter10b_pure_mavs_gc_traces"]
+    config_hash: "pending_lock"
+    registry_hash: "pending_lock"
+    locked_manifest_path: "results/ablation_registry/ablation_registry_manifest.json"
+    exploratory_allowed: false
+  - ablation_id: "ABL-014"
+    ablation_name: "No Trace Persistence"
+    component_removed: "trace_persistence"
+    mavs_component: "trace"
+    hypothesis: "Suppressing trace fields tests explainability and auditability contribution without changing decisions."
+    expected_accuracy_effect: "unchanged"
+    expected_robustness_effect: "decision robustness unchanged if decisions are preserved"
+    expected_calibration_effect: "unchanged"
+    expected_explainability_effect: "traceability collapses"
+    expected_safety_effect: "safety metrics unchanged but auditability weakens"
+    expected_trace_effect: "trace fields are unavailable or blank"
+    expected_rejection_tradeoff: "unchanged"
+    allowed_fields_changed: ["trace_persistence"]
+    forbidden_fields_changed: ["input_features", "labels", "train_split", "test_split", "specialist_scores", "specialist_checkpoints", "corruption_definitions", "metric_definitions", "random_seeds"]
+    upstream_inputs_required: ["chapter10b_pure_mavs_gc_traces"]
+    config_hash: "pending_lock"
+    registry_hash: "pending_lock"
+    locked_manifest_path: "results/ablation_registry/ablation_registry_manifest.json"
+    exploratory_allowed: false
+  - ablation_id: "ABL-015"
+    ablation_name: "Consensus-Only MAVS"
+    component_removed: "governance_stack"
+    mavs_component: "G,A,P,Theta,Pi"
+    hypothesis: "Removing diagnostics, severity, organs, adaptive threshold, and hard veto tests whether governance explains MAVS-GC advantages beyond consensus."
+    expected_accuracy_effect: "may resemble ensemble behavior"
+    expected_robustness_effect: "governance stability advantage should weaken under corruption"
+    expected_calibration_effect: "calibration may become ensemble-like"
+    expected_explainability_effect: "governance explanation collapses to consensus only"
+    expected_safety_effect: "unsafe acceptance may increase under stress"
+    expected_trace_effect: "z, a, m, theta adaptation, and hard veto are removed"
+    expected_rejection_tradeoff: "rejection likely falls while unsafe acceptance rises"
+    allowed_fields_changed: ["z", "a", "m", "theta", "hard_veto", "threshold_policy", "severity_lambda", "mitigation_delta", "veto_policy", "consensus_policy"]
+    forbidden_fields_changed: ["input_features", "labels", "train_split", "test_split", "specialist_scores", "specialist_checkpoints", "corruption_definitions", "metric_definitions", "random_seeds"]
+    upstream_inputs_required: ["chapter10b_pure_mavs_gc_traces"]
+    config_hash: "pending_lock"
+    registry_hash: "pending_lock"
+    locked_manifest_path: "results/ablation_registry/ablation_registry_manifest.json"
+    exploratory_allowed: false
+

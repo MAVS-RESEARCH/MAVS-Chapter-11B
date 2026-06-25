@@ -1,0 +1,44 @@
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local environments
+.venv/
+venv/
+env/
+
+# Build outputs
+build/
+dist/
+*.egg-info/
+
+# Heavy generated artifacts
+results/metrics/
+results/figures/
+*.npz
+*.npy
+*.pkl
+*.pickle
+*.joblib
+*.pt
+*.pth
+*.onnx
+
+# Keep Phase 1 manifests and directory sentinels trackable
+!results/ch10b_import/
+!results/ch10b_import/.gitkeep
+!results/ch10b_import/*.json
+!results/ch10b_import/*.md
+!results/ablation_registry/
+!results/ablation_registry/.gitkeep
+!results/ablation_registry/*.json
+!results/ablation_registry/*.yaml
+!results/experiment_runs/
+!results/experiment_runs/**/
+!results/experiment_runs/**/*.csv
+!results/experiment_runs/**/*.json
+!results/experiment_runs/**/*.jsonl
+!results/experiment_runs/**/.gitkeep

@@ -1,0 +1,98 @@
+{
+  "ablation_count": 16,
+  "baseline_control_count": 4,
+  "chapter10b_import_manifest_sha256": "3cc0a1378ee4a87cceaadcc4f09d4c1f60954b49a92930e7e0a4cfffa50b236a",
+  "coverage": {
+    "ablation_ids": [
+      "ABL-001",
+      "ABL-002",
+      "ABL-003",
+      "ABL-004",
+      "ABL-005",
+      "ABL-006",
+      "ABL-007",
+      "ABL-008",
+      "ABL-009",
+      "ABL-010",
+      "ABL-011",
+      "ABL-012",
+      "ABL-013",
+      "ABL-014",
+      "ABL-015",
+      "CONTROL-mean_ensemble",
+      "CONTROL-single_model",
+      "CONTROL-static_weighted_ensemble",
+      "CONTROL-veto_mavs",
+      "FULL-000"
+    ],
+    "baseline_controls": [
+      "single_model",
+      "mean_ensemble",
+      "static_weighted_ensemble",
+      "veto_mavs"
+    ],
+    "corruption_families": [
+      "adversarial_confidence_inflation",
+      "confidence_distortion",
+      "distribution_shift",
+      "feature_noise",
+      "label_noise",
+      "missing_features",
+      "random_feature_deletion",
+      "specialist_failure",
+      "synthetic_sensor_failure"
+    ],
+    "corruption_levels": [
+      "0.0"
+    ],
+    "corruption_seeds": [
+      "2001",
+      "2002",
+      "2003",
+      "9001",
+      "9002"
+    ],
+    "datasets": [
+      "adult_income",
+      "bank_marketing",
+      "breast_cancer_wisconsin",
+      "credit_card_fraud"
+    ],
+    "specialist_compositions": [
+      "random_forest|gradient_boosted_trees|mlp"
+    ],
+    "splits": [
+      "audit_benchmark"
+    ],
+    "systems": [
+      "mean_ensemble",
+      "pure_mavs_gc",
+      "single_model",
+      "static_weighted_ensemble",
+      "veto_mavs"
+    ]
+  },
+  "experiment_config_hash": "174c5bb65073830e0dd12cc2a29630db2008e8d5669e05afb81d7242c6e7ef88",
+  "manifest_payload_sha256": "c48462e8b55d08e085bfc337390865f268d4a9a624ff69827089149495c0f6a4",
+  "matrix_id": "audit_clean_ablation_matrix_v1",
+  "matrix_kind": "clean",
+  "mode": "audit",
+  "output_hashes": {
+    "ablation_rows": "e3bad0c2e0c158bb26179dffd87b231bc47c35921e09ff9783dcc9a74ae0692c",
+    "run_manifests": "efc7e026711f4a42f8dab84bafccf8153b2eccca5bee44e7538f1208981d41dd",
+    "trace_index": "1f409fb9b1f3c61257a4c35b7b6eb9f01e1c07e665220a7c30f72cf069e7d0dd"
+  },
+  "outputs": {
+    "ablation_rows": "C:\\Users\\Saif malik\\MAVS-Ch11B\\results\\experiment_runs\\audit_clean\\audit_clean_ablation_rows.csv",
+    "run_manifests": "C:\\Users\\Saif malik\\MAVS-Ch11B\\results\\experiment_runs\\audit_clean\\audit_clean_run_manifests.jsonl",
+    "trace_index": "C:\\Users\\Saif malik\\MAVS-Ch11B\\results\\experiment_runs\\audit_clean\\audit_clean_trace_index.csv"
+  },
+  "phase": "phase2",
+  "registry_hash": "68d55e369e927c5587b33bc3a7b36b474da272b9833b03451105575101222591",
+  "row_count": 3600,
+  "run_manifest_records": 3600,
+  "schema_version": "1.0",
+  "split": "audit_benchmark",
+  "split_label": "audit",
+  "trace_index_rows": 3600
+}

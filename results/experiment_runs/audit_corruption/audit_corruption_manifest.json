@@ -1,0 +1,105 @@
+{
+  "ablation_count": 16,
+  "baseline_control_count": 4,
+  "chapter10b_import_manifest_sha256": "3cc0a1378ee4a87cceaadcc4f09d4c1f60954b49a92930e7e0a4cfffa50b236a",
+  "coverage": {
+    "ablation_ids": [
+      "ABL-001",
+      "ABL-002",
+      "ABL-003",
+      "ABL-004",
+      "ABL-005",
+      "ABL-006",
+      "ABL-007",
+      "ABL-008",
+      "ABL-009",
+      "ABL-010",
+      "ABL-011",
+      "ABL-012",
+      "ABL-013",
+      "ABL-014",
+      "ABL-015",
+      "CONTROL-mean_ensemble",
+      "CONTROL-single_model",
+      "CONTROL-static_weighted_ensemble",
+      "CONTROL-veto_mavs",
+      "FULL-000"
+    ],
+    "baseline_controls": [
+      "single_model",
+      "mean_ensemble",
+      "static_weighted_ensemble",
+      "veto_mavs"
+    ],
+    "corruption_families": [
+      "adversarial_confidence_inflation",
+      "confidence_distortion",
+      "distribution_shift",
+      "feature_noise",
+      "label_noise",
+      "missing_features",
+      "random_feature_deletion",
+      "specialist_failure",
+      "synthetic_sensor_failure"
+    ],
+    "corruption_levels": [
+      "0.0",
+      "0.05",
+      "0.1",
+      "0.2",
+      "0.4",
+      "0.6",
+      "0.8",
+      "1.0"
+    ],
+    "corruption_seeds": [
+      "2001",
+      "2002",
+      "2003",
+      "9001",
+      "9002"
+    ],
+    "datasets": [
+      "adult_income",
+      "bank_marketing",
+      "breast_cancer_wisconsin",
+      "credit_card_fraud"
+    ],
+    "specialist_compositions": [
+      "random_forest|gradient_boosted_trees|mlp"
+    ],
+    "splits": [
+      "audit_benchmark"
+    ],
+    "systems": [
+      "mean_ensemble",
+      "pure_mavs_gc",
+      "single_model",
+      "static_weighted_ensemble",
+      "veto_mavs"
+    ]
+  },
+  "experiment_config_hash": "69f0d128dc3647182da0679a2ddfbd446b07959737dd190317cb3f7a3f3292c9",
+  "manifest_payload_sha256": "55ef04b7342d4a00a9ed2a460db79cf11727db3584c67ba01b63da88692cec90",
+  "matrix_id": "audit_corruption_ablation_matrix_v1",
+  "matrix_kind": "corruption",
+  "mode": "audit",
+  "output_hashes": {
+    "ablation_rows": "6bb012f6c7d925593fb4acb047bf467ac7e0df4d575c40197d5f6410910ca827",
+    "run_manifests": "1aaf6183f93519119329a905042606d081811cd138db6e641cbe55a53150eaea",
+    "trace_index": "8a84d0c7163ea7e58cc0370b6f69e044dc759479cd996b39e35701eab3d1aa03"
+  },
+  "outputs": {
+    "ablation_rows": "C:\\Users\\Saif malik\\MAVS-Ch11B\\results\\experiment_runs\\audit_corruption\\audit_corruption_ablation_rows.csv",
+    "run_manifests": "C:\\Users\\Saif malik\\MAVS-Ch11B\\results\\experiment_runs\\audit_corruption\\audit_corruption_run_manifests.jsonl",
+    "trace_index": "C:\\Users\\Saif malik\\MAVS-Ch11B\\results\\experiment_runs\\audit_corruption\\audit_corruption_trace_index.csv"
+  },
+  "phase": "phase2",
+  "registry_hash": "68d55e369e927c5587b33bc3a7b36b474da272b9833b03451105575101222591",
+  "row_count": 28800,
+  "run_manifest_records": 28800,
+  "schema_version": "1.0",
+  "split": "audit_benchmark",
+  "split_label": "audit",
+  "trace_index_rows": 28800
+}

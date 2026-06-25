@@ -1,0 +1,15 @@
+schema_version: "1.0"
+phase: "phase1_foundation_contract_only"
+execution_status: "not_started"
+source_foundation: "chapter_10b"
+locked_mode_required: true
+audit_mode_required: true
+clean_anchor_required: true
+specialist_failure_slice_required: true
+high_corruption_slice_required: true
+ablation_registry_lock_required_before_execution: true
+no_training_allowed: true
+notes:
+  - "Phase 1 declares the matrix contract but does not execute experiments."
+  - "Phase 2 will materialize clean and corruption matrices after the registry is locked."
+
