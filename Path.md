@@ -906,40 +906,178 @@ WorkPlan compliance:
 
 ## Phase 3 - Metric Aggregation And Component Contribution Scores
 
-Status: not started.
+Status: complete.
 
-Planned scope:
+Scope implemented:
 
 - Compute classification, calibration, robustness, safety, stability, governance, trace, variance, confidence interval, and execution metrics.
 - Compute component contribution scores against full Pure MAVS-GC using paired rows.
 - Build specialist-failure and high-corruption slices.
+- Keep locked clean, audit clean, locked corruption, and audit corruption metrics separated.
+- Use only final Phase 2 rows, frozen Chapter 10B prediction outputs, frozen Pure MAVS-GC traces, and Chapter 10A final static-weight metadata.
 
 Files expected from WorkPlan:
 
-- Metric modules under `src/mavs_ch11b/metrics/`.
-- Metric and contribution scripts.
-- Metric result directories.
-- Phase 3 tests.
+- `src/mavs_ch11b/metrics/__init__.py`
+- `src/mavs_ch11b/metrics/classification.py`
+- `src/mavs_ch11b/metrics/calibration.py`
+- `src/mavs_ch11b/metrics/robustness.py`
+- `src/mavs_ch11b/metrics/stability.py`
+- `src/mavs_ch11b/metrics/governance.py`
+- `src/mavs_ch11b/metrics/contribution.py`
+- `src/mavs_ch11b/metrics/statistics.py`
+- `scripts/build_ablation_metrics.py`
+- `scripts/build_component_contribution_scores.py`
+- `scripts/build_specialist_failure_slices.py`
+- `scripts/build_high_corruption_slices.py`
+- `results/metrics/locked_clean/.gitkeep`
+- `results/metrics/audit_clean/.gitkeep`
+- `results/metrics/locked_corruption/.gitkeep`
+- `results/metrics/audit_corruption/.gitkeep`
+- `results/metrics/contribution/.gitkeep`
+- `tests/test_metric_definitions.py`
+- `tests/test_calibration_metric_definitions.py`
+- `tests/test_contribution_score_definitions.py`
+- `tests/test_confidence_interval_definitions.py`
+- `tests/test_trace_stability_definitions.py`
+- `tests/test_specialist_failure_slice_required.py`
+- `tests/test_high_corruption_slice_required.py`
+- `.gitignore` was updated so Phase 3 metric directory sentinels and manifest JSONs are trackable while heavy generated metric CSVs remain ignored.
 
 Implementation evidence:
 
-- Pending.
+- Implemented in Phase 3 Event 001.
+- `classification.py` computes binary confusion counts, accuracy, precision, recall, F1, false-positive rate, false-negative rate, and rank-based AUROC when both classes are present.
+- `calibration.py` computes fixed-bin expected calibration error, maximum calibration error, Brier score, and clipped negative log loss with `EPSILON = 1e-12`.
+- `robustness.py` computes unsafe acceptance, rejection, failure rate, high-corruption unsafe acceptance, robustness curve area, and degradation from level-0 accuracy.
+- `governance.py` reconstructs ablated governance state from frozen Pure MAVS-GC trace fields `r`, `s`, `z`, `a`, `w`, `m`, `theta`, `hard_veto`, `R`, and `decision`.
+- `governance.py` uses frozen Chapter 10A governance constants:
+  - severity weights: probability spread `0.30`, support disagreement `0.25`, low mean confidence `0.25`, vote disagreement `0.20`, mean entropy `0.00`;
+  - threshold policy: `theta0 = 0.0`, `lambda = 0.35`, `delta = 0.0`, hard veto threshold `0.92`;
+  - rebalancer: outlier penalty `0.35`, min weight `0.05`, max weight `0.90`;
+  - static severity ablation constant: `0.50`;
+  - soft veto threshold penalty: `0.25`.
+- `ABL-004` random severity is implemented as a deterministic one-step roll of the frozen severity vector. This preserves the severity distribution, breaks row alignment, and avoids result-dependent random tuning.
+- `stability.py` computes prediction, decision, consensus, governance, and trace stability against the paired `FULL-000` reference state.
+- `statistics.py` computes deterministic paired-style bootstrap confidence intervals with `499` resamples, seed-level variance, and run-to-run agreement.
+- `contribution.py` computes every WorkPlan contribution formula against `FULL-000` using identical paired row hashes and records whether row identity was verified.
+- `build_ablation_metrics.py` generated one metric table, one confidence interval table, one seed-level variance table, and one manifest for each matrix.
+- `build_component_contribution_scores.py` generated paired component contribution scores and locked/audit confirmation deltas.
+- `build_specialist_failure_slices.py` generated the mandatory specialist-failure stress slice.
+- `build_high_corruption_slices.py` generated the mandatory corruption level `>= 0.6` stress slice.
 
 Tests:
 
-- Pending.
+- `py -m py_compile src\mavs_ch11b\metrics\__init__.py src\mavs_ch11b\metrics\classification.py src\mavs_ch11b\metrics\calibration.py src\mavs_ch11b\metrics\robustness.py src\mavs_ch11b\metrics\governance.py src\mavs_ch11b\metrics\stability.py src\mavs_ch11b\metrics\statistics.py src\mavs_ch11b\metrics\contribution.py scripts\build_ablation_metrics.py scripts\build_component_contribution_scores.py scripts\build_specialist_failure_slices.py scripts\build_high_corruption_slices.py`
+  - Result: passed.
+- `py -m pytest`
+  - Result after Phase 3 implementation: `30 passed in 22.84s`.
+  - The suite includes all prior Phase 1 and Phase 2 tests plus the seven Phase 3 tests required by `WorkPlan.md`.
 
 Benchmark evidence:
 
-- Pending.
+- Metric row counts:
+  - `results/metrics/locked_clean/metric_rows.csv`: `3600` rows.
+  - `results/metrics/audit_clean/metric_rows.csv`: `3600` rows.
+  - `results/metrics/locked_corruption/metric_rows.csv`: `28800` rows.
+  - `results/metrics/audit_corruption/metric_rows.csv`: `28800` rows.
+  - Total metric rows: `64800`.
+- Confidence interval row counts:
+  - locked clean: `6048`.
+  - audit clean: `6048`.
+  - locked corruption: `48384`.
+  - audit corruption: `48384`.
+- Seed-level variance row counts:
+  - locked clean: `6048`.
+  - audit clean: `6048`.
+  - locked corruption: `48384`.
+  - audit corruption: `48384`.
+- Contribution outputs:
+  - component contribution rows: `48600`.
+  - audit confirmation delta rows: `4860`.
+  - specialist-failure slice rows: `5400`.
+  - high-corruption slice rows: `16200`.
+- Coverage stress audit:
+  - locked clean: `180` paired groups, each with `20` system/ablation rows.
+  - audit clean: `180` paired groups, each with `20` system/ablation rows.
+  - locked corruption: `1440` paired groups, each with `20` system/ablation rows.
+  - audit corruption: `1440` paired groups, each with `20` system/ablation rows.
+  - All `48600` contribution rows were formula-checked against their referenced full and ablated metric rows.
+  - All contribution rows had `paired_row_identity_verified = True`.
+  - All specialist-failure rows had `corruption_family = specialist_failure`.
+  - All high-corruption rows had `corruption_level >= 0.6`.
+- Deterministic rerun evidence for contribution and slice scripts:
+  - `component_contribution_scores.csv`: before and after `ededa0981609d567afa69a922121cf0a510faf4ca6e016e0362d21d711f422ff`.
+  - `audit_confirmation_deltas.csv`: before and after `033adabfe00ecc5053fa870bd57270d66b91c9c8797415089ac797772fb027ab`.
+  - `specialist_failure_slices.csv`: before and after `a0cf09532bed25b4e459040e637e9e3a6cd2568f9b8a0c162f159b9abf6fcdf4`.
+  - `high_corruption_slices.csv`: before and after `a6f86eeab6d27caf1a5a9b6e54457de00083460a3bbc4bb0a7229f4a5db9e1e5`.
+
+Artifact hashes:
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `results/metrics/locked_clean/metric_rows.csv` | `7a974f614bbe5e48f48ddbfd5ddbf63f93861be35d37836b49f40a0a06d8da4c` |
+| `results/metrics/locked_clean/confidence_intervals.csv` | `2653ac696a01e387951ebd85ee5fe3dfb4947d562d55befa7d9651c71eee3038` |
+| `results/metrics/locked_clean/seed_level_variance.csv` | `ed58ee57fdcf325500fc643f875b8ef21a119d6cdf477f16f0adeff2090806ce` |
+| `results/metrics/locked_clean/metric_manifest.json` | `8a18c60d1455ec732123440a9914b65b3b44c75e52eb5cfe331de8da8d778d6d` |
+| `results/metrics/audit_clean/metric_rows.csv` | `d4166392a8085bde9354ef3e038b20501204a9a3bc9b690d160606de4af4c5e9` |
+| `results/metrics/audit_clean/confidence_intervals.csv` | `6fcad35638b5f36a7b6ebdef8d09801eb79367322a8b2e6dc01c1d7cf5dfc758` |
+| `results/metrics/audit_clean/seed_level_variance.csv` | `c660e8d014da23e9b3baec78a40b3f0527cb2b0ba8b5ab6792384c1886e21329` |
+| `results/metrics/audit_clean/metric_manifest.json` | `d712f7c4f92a5e306bdd375a92d42fccdc6247d065d457019d47073f53ff3769` |
+| `results/metrics/locked_corruption/metric_rows.csv` | `7f6270618bc67da0fbd16e58f16957e156bbb9dec27abe590dedcfb343263ad4` |
+| `results/metrics/locked_corruption/confidence_intervals.csv` | `06c19ba512d4a14522cdbbf1de13e3e51e507fe31196392654c953b271877f03` |
+| `results/metrics/locked_corruption/seed_level_variance.csv` | `baa20e3f7f1bfd05af025afa8f3704e7c9e98d59e373febd251bad6fcee45827` |
+| `results/metrics/locked_corruption/metric_manifest.json` | `a772c8292ad438150dce6e4dd25e16be9dc24062a2bb590ada32a5d4d3dbde3c` |
+| `results/metrics/audit_corruption/metric_rows.csv` | `1472304e165bd938b3886f69b133d18a3a938180d337b4885d6b1b63d2e32b18` |
+| `results/metrics/audit_corruption/confidence_intervals.csv` | `94ed9138b418b4dce87a8b211df484d0e8ace2ccadb7a40b7a5636363ce0364d` |
+| `results/metrics/audit_corruption/seed_level_variance.csv` | `fd6a8e67da290506706b7b87280be759c15c5ab628baba19ebdc90a51ce8e21b` |
+| `results/metrics/audit_corruption/metric_manifest.json` | `a66734f92bfad3b45da5ab473acc2bf120375e4d0859e4c6227f362b5c0477c4` |
+| `results/metrics/contribution/component_contribution_scores.csv` | `ededa0981609d567afa69a922121cf0a510faf4ca6e016e0362d21d711f422ff` |
+| `results/metrics/contribution/audit_confirmation_deltas.csv` | `033adabfe00ecc5053fa870bd57270d66b91c9c8797415089ac797772fb027ab` |
+| `results/metrics/contribution/component_contribution_manifest.json` | `4ac1f7e5f4742d375748da51445fda86bef40592f62f9358cbd3c3493882c9e7` |
+| `results/metrics/contribution/specialist_failure_slices.csv` | `a0cf09532bed25b4e459040e637e9e3a6cd2568f9b8a0c162f159b9abf6fcdf4` |
+| `results/metrics/contribution/specialist_failure_manifest.json` | `24ea0f8c93febd99a1b1be4eb50f712d9d67568e64f74e20a724fc74e182b90d` |
+| `results/metrics/contribution/high_corruption_slices.csv` | `a6f86eeab6d27caf1a5a9b6e54457de00083460a3bbc4bb0a7229f4a5db9e1e5` |
+| `results/metrics/contribution/high_corruption_manifest.json` | `f5992fadffa6e832d3358dd73ce92589b2a37ba312588b7fa67b949b3251600c` |
+
+Console log inventory:
+
+| Log ID | Comment line | `console.log` line | Comment text |
+| --- | --- | --- | --- |
+| `PHASE3-LOG-001` | `scripts/build_ablation_metrics.py:198` | `scripts/build_ablation_metrics.py:199` | `Initialize Phase 3 metric definition execution.` |
+| `PHASE3-LOG-002` | `scripts/build_ablation_metrics.py:200` | `scripts/build_ablation_metrics.py:201` | `Record immutable classification, calibration, robustness, stability, and statistics definitions.` |
+| `PHASE3-LOG-003` | `scripts/build_ablation_metrics.py:207` | `scripts/build_ablation_metrics.py:208` | `Finish Phase 3 metric aggregation after all matrix artifacts are written.` |
+| `PHASE3-LOG-004` | `src/mavs_ch11b/metrics/governance.py:68` | `src/mavs_ch11b/metrics/governance.py:69` | `Load frozen Chapter 10A static ensemble weights for static-rebalancer ablations.` |
+| `PHASE3-LOG-005` | `scripts/build_ablation_metrics.py:215` | `scripts/build_ablation_metrics.py:216` | `Load one frozen Phase 2 matrix for metric aggregation.` |
+| `PHASE3-LOG-006` | `scripts/build_ablation_metrics.py:219` | `scripts/build_ablation_metrics.py:220` | `Compute control-system metrics from frozen final prediction outputs.` |
+| `PHASE3-LOG-007` | `scripts/build_ablation_metrics.py:227` | `scripts/build_ablation_metrics.py:228` | `Reconstruct registered ablation metrics from frozen Pure MAVS-GC traces.` |
+| `PHASE3-LOG-008` | `scripts/build_ablation_metrics.py:273` | `scripts/build_ablation_metrics.py:274` | `Write one matrix's Phase 3 metrics, confidence intervals, variance rows, and manifest.` |
+| `PHASE3-LOG-009` | `scripts/build_component_contribution_scores.py:84` | `scripts/build_component_contribution_scores.py:85` | `Load all Phase 3 metric rows for component contribution scoring.` |
+| `PHASE3-LOG-010` | `scripts/build_component_contribution_scores.py:89` | `scripts/build_component_contribution_scores.py:90` | `Compute paired component contribution scores against FULL-000.` |
+| `PHASE3-LOG-011` | `scripts/build_component_contribution_scores.py:120` | `scripts/build_component_contribution_scores.py:121` | `Write component contribution and audit confirmation artifacts.` |
+| `PHASE3-LOG-012` | `scripts/build_specialist_failure_slices.py:26` | `scripts/build_specialist_failure_slices.py:27` | `Load contribution scores for the mandatory specialist-failure slice.` |
+| `PHASE3-LOG-013` | `scripts/build_specialist_failure_slices.py:46` | `scripts/build_specialist_failure_slices.py:47` | `Write the specialist-failure slice table and manifest.` |
+| `PHASE3-LOG-014` | `scripts/build_high_corruption_slices.py:27` | `scripts/build_high_corruption_slices.py:28` | `Load contribution scores for the mandatory high-corruption slice.` |
+| `PHASE3-LOG-015` | `scripts/build_high_corruption_slices.py:48` | `scripts/build_high_corruption_slices.py:49` | `Write the high-corruption slice table and manifest.` |
 
 Model training status:
 
-- Must remain none.
+- No Chapter 11B model training was performed.
+- No upstream model reconstruction was performed.
+- No local model checkpoint artifacts were created.
+- `test_no_retraining_guard.py` and `test_no_tuning_guard.py` pass after Phase 3.
 
 WorkPlan compliance:
 
-- Pending.
+- Complete and compliant.
+- Clean and corruption metrics are separated into their own directories.
+- Locked and audit metrics are separated into their own directories.
+- Metric rows cover the required datasets, splits, systems, ablations, corruption families, corruption levels, seeds, and specialist composition present in Phase 2.
+- Every ablated contribution score is paired against `FULL-000` using identical row identity fields.
+- Confidence intervals are generated where group sample size is at least two.
+- Specialist-failure and high-corruption stress-slice tables are generated.
+- Metric definitions were coded before artifact inspection and were not changed after result inspection.
+- Deviation: the first full `py scripts\build_ablation_metrics.py` run reached the tool timeout after writing all four matrix outputs. The artifacts were then verified by manifest hashes, full test suite, and a separate stress audit. The heavy metric CSVs are generated locally under `results/metrics/` and intentionally ignored by git; `.gitkeep` files and manifest JSONs are trackable.
 
 ## Phase 4 - Figures, Tables, And Reviewer-Facing Evidence
 

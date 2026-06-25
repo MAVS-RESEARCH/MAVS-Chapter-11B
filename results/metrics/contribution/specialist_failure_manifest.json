@@ -1,0 +1,13 @@
+{
+  "manifest_payload_sha256": "c0df804841f14035c6801d08062b577450f892a0778857469672fd3133012ab7",
+  "model_training_performed": false,
+  "output": "C:\\Users\\Saif malik\\MAVS-Ch11B\\results\\metrics\\contribution\\specialist_failure_slices.csv",
+  "output_sha256": "a0cf09532bed25b4e459040e637e9e3a6cd2568f9b8a0c162f159b9abf6fcdf4",
+  "phase": "phase3",
+  "rows": 5400,
+  "runtime_seconds": 0.831196,
+  "schema_version": "phase3.1",
+  "slice": "specialist_failure",
+  "source": "C:\\Users\\Saif malik\\MAVS-Ch11B\\results\\metrics\\contribution\\component_contribution_scores.csv",
+  "source_sha256": "ededa0981609d567afa69a922121cf0a510faf4ca6e016e0362d21d711f422ff"
+}

@@ -1,0 +1,14 @@
+{
+  "manifest_payload_sha256": "3027ecbb59a3dadd8b62e127334890733427357d3586f6cb0a574868819dcc14",
+  "model_training_performed": false,
+  "output": "C:\\Users\\Saif malik\\MAVS-Ch11B\\results\\metrics\\contribution\\high_corruption_slices.csv",
+  "output_sha256": "a6f86eeab6d27caf1a5a9b6e54457de00083460a3bbc4bb0a7229f4a5db9e1e5",
+  "phase": "phase3",
+  "rows": 16200,
+  "runtime_seconds": 0.871706,
+  "schema_version": "phase3.1",
+  "slice": "high_corruption",
+  "source": "C:\\Users\\Saif malik\\MAVS-Ch11B\\results\\metrics\\contribution\\component_contribution_scores.csv",
+  "source_sha256": "ededa0981609d567afa69a922121cf0a510faf4ca6e016e0362d21d711f422ff",
+  "threshold": 0.6
+}

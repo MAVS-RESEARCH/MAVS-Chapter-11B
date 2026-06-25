@@ -1,0 +1,29 @@
+{
+  "audit_confirmation_delta_rows": 4860,
+  "component_contribution_rows": 48600,
+  "manifest_payload_sha256": "5887643bd8ee2456a9a65a099b3f3a705261da6c93ca254528c51f0cf398291b",
+  "metric_input_hashes": {
+    "C:\\Users\\Saif malik\\MAVS-Ch11B\\results\\metrics\\audit_clean\\metric_rows.csv": "d4166392a8085bde9354ef3e038b20501204a9a3bc9b690d160606de4af4c5e9",
+    "C:\\Users\\Saif malik\\MAVS-Ch11B\\results\\metrics\\audit_corruption\\metric_rows.csv": "1472304e165bd938b3886f69b133d18a3a938180d337b4885d6b1b63d2e32b18",
+    "C:\\Users\\Saif malik\\MAVS-Ch11B\\results\\metrics\\locked_clean\\metric_rows.csv": "7a974f614bbe5e48f48ddbfd5ddbf63f93861be35d37836b49f40a0a06d8da4c",
+    "C:\\Users\\Saif malik\\MAVS-Ch11B\\results\\metrics\\locked_corruption\\metric_rows.csv": "7f6270618bc67da0fbd16e58f16957e156bbb9dec27abe590dedcfb343263ad4"
+  },
+  "metric_inputs": [
+    "C:\\Users\\Saif malik\\MAVS-Ch11B\\results\\metrics\\locked_clean\\metric_rows.csv",
+    "C:\\Users\\Saif malik\\MAVS-Ch11B\\results\\metrics\\audit_clean\\metric_rows.csv",
+    "C:\\Users\\Saif malik\\MAVS-Ch11B\\results\\metrics\\locked_corruption\\metric_rows.csv",
+    "C:\\Users\\Saif malik\\MAVS-Ch11B\\results\\metrics\\audit_corruption\\metric_rows.csv"
+  ],
+  "model_training_performed": false,
+  "output_hashes": {
+    "audit_confirmation_deltas": "033adabfe00ecc5053fa870bd57270d66b91c9c8797415089ac797772fb027ab",
+    "component_contribution_scores": "ededa0981609d567afa69a922121cf0a510faf4ca6e016e0362d21d711f422ff"
+  },
+  "outputs": {
+    "audit_confirmation_deltas": "C:\\Users\\Saif malik\\MAVS-Ch11B\\results\\metrics\\contribution\\audit_confirmation_deltas.csv",
+    "component_contribution_scores": "C:\\Users\\Saif malik\\MAVS-Ch11B\\results\\metrics\\contribution\\component_contribution_scores.csv"
+  },
+  "phase": "phase3",
+  "runtime_seconds": 6.273731,
+  "schema_version": "phase3.1"
+}

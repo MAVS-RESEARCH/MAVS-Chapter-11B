@@ -42,3 +42,8 @@ results/figures/
 !results/experiment_runs/**/*.json
 !results/experiment_runs/**/*.jsonl
 !results/experiment_runs/**/.gitkeep
+!results/metrics/
+!results/metrics/**/
+results/metrics/**/*.csv
+!results/metrics/**/.gitkeep
+!results/metrics/**/*manifest.json

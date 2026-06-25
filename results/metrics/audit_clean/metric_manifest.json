@@ -1,0 +1,88 @@
+{
+  "confidence_interval_rows": 6048,
+  "coverage": {
+    "ablation_ids": [
+      "ABL-001",
+      "ABL-002",
+      "ABL-003",
+      "ABL-004",
+      "ABL-005",
+      "ABL-006",
+      "ABL-007",
+      "ABL-008",
+      "ABL-009",
+      "ABL-010",
+      "ABL-011",
+      "ABL-012",
+      "ABL-013",
+      "ABL-014",
+      "ABL-015",
+      "CONTROL-mean_ensemble",
+      "CONTROL-single_model",
+      "CONTROL-static_weighted_ensemble",
+      "CONTROL-veto_mavs",
+      "FULL-000"
+    ],
+    "corruption_families": [
+      "adversarial_confidence_inflation",
+      "confidence_distortion",
+      "distribution_shift",
+      "feature_noise",
+      "label_noise",
+      "missing_features",
+      "random_feature_deletion",
+      "specialist_failure",
+      "synthetic_sensor_failure"
+    ],
+    "corruption_levels": [
+      "0.0"
+    ],
+    "corruption_seeds": [
+      "2001",
+      "2002",
+      "2003",
+      "9001",
+      "9002"
+    ],
+    "datasets": [
+      "adult_income",
+      "bank_marketing",
+      "breast_cancer_wisconsin",
+      "credit_card_fraud"
+    ],
+    "specialist_compositions": [
+      "random_forest|gradient_boosted_trees|mlp"
+    ],
+    "splits": [
+      "audit_benchmark"
+    ],
+    "systems": [
+      "mean_ensemble",
+      "pure_mavs_gc",
+      "single_model",
+      "static_weighted_ensemble",
+      "veto_mavs"
+    ]
+  },
+  "manifest_payload_sha256": "03d7b81a4c90484aa0602dc8311aeaf8d0f017c608177e0a854efb82a4e82fea",
+  "matrix": "audit_clean",
+  "metric_definitions_locked_before_result_inspection": true,
+  "metric_rows": 3600,
+  "model_training_performed": false,
+  "output_hashes": {
+    "confidence_intervals": "6fcad35638b5f36a7b6ebdef8d09801eb79367322a8b2e6dc01c1d7cf5dfc758",
+    "metric_rows": "d4166392a8085bde9354ef3e038b20501204a9a3bc9b690d160606de4af4c5e9",
+    "seed_level_variance": "c660e8d014da23e9b3baec78a40b3f0527cb2b0ba8b5ab6792384c1886e21329"
+  },
+  "outputs": {
+    "confidence_intervals": "C:\\Users\\Saif malik\\MAVS-Ch11B\\results\\metrics\\audit_clean\\confidence_intervals.csv",
+    "metric_rows": "C:\\Users\\Saif malik\\MAVS-Ch11B\\results\\metrics\\audit_clean\\metric_rows.csv",
+    "seed_level_variance": "C:\\Users\\Saif malik\\MAVS-Ch11B\\results\\metrics\\audit_clean\\seed_level_variance.csv"
+  },
+  "phase": "phase3",
+  "runtime_seconds": 56.428449,
+  "schema_version": "phase3.1",
+  "seed_level_variance_rows": 6048,
+  "source_phase2_rows": "C:\\Users\\Saif malik\\MAVS-Ch11B\\results\\experiment_runs\\audit_clean\\audit_clean_ablation_rows.csv",
+  "source_phase2_rows_sha256": "e3bad0c2e0c158bb26179dffd87b231bc47c35921e09ff9783dcc9a74ae0692c"
+}
